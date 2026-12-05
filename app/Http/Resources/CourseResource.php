@@ -14,10 +14,12 @@ class CourseResource extends JsonResource
     {
         return [
             'id'             => $this->id,
-            'title'          => $this->title,
-            'code'           => $this->code,
+            'name'           => $this->name,
+            'user_id'        => $this->user_id,
             'description'    => $this->description,
-            'duration_weeks' => $this->duration_weeks,
+            'duration'       => $this->duration,
+            'difficulty'     => $this->difficulty,
+            'is_active'      => $this->is_active,
             'fee'            => $this->fee,
         ];
     }

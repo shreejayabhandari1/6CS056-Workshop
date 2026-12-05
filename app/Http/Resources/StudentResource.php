@@ -22,7 +22,7 @@ return [
 'phone' => $this->phone,
 'address' => $this->address,
 'date_of_birth' => $this->date_of_birth?->format('Y-m-d'),
-'age' => $this->age,
+'age' => $this->date_of_birth?->age,
 ];
 }
 }

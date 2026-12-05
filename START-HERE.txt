@@ -1,0 +1,37 @@
+WORKSHOP 4 - Training Institute (Laravel)
+
+Extract into a NEW directory, not over your existing work. Open the workshop4
+folder in VS Code and use the Ubuntu (WSL) terminal in that folder.
+
+QUICK START (PHP 8.4, dependencies included):
+    bash start.sh
+
+Alternatively run these commands manually:
+    php artisan key:generate
+    php artisan migrate --seed
+    php artisan serve
+
+Open http://127.0.0.1:8000/ (not /api/students). Register your own user.
+Admin login for local workshop tests: admin@example.com / Admin@123
+The seeder also creates one sample student so the shared list is not empty.
+Create courses from the Courses screen after logging in.
+The API routes remain available after login, using the same authentication and
+course ownership checks. API mutations require a valid web CSRF token.
+
+Database: this archive uses a fresh local SQLite database by default to avoid
+MySQL setup conflicts. It does not delete your existing MySQL database. If the
+instructor requires MySQL, create a NEW empty database, edit .env DB_CONNECTION,
+DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME and DB_PASSWORD, then run migrate --seed.
+If pdo_sqlite is not available: sudo apt install php8.4-sqlite3
+If other extensions are absent: sudo apt install php8.4-mbstring php8.4-xml php8.4-curl
+If vendor dependencies need rebuilding, run composer install.
+
+Testing: php artisan test (uses a separate in-memory SQLite database).
+See WORKSHOP-TESTS.md for the manual screenshot checklist. Take real screenshots
+from your own running app; no fabricated evidence is included.
+
+Git: this archive excludes the old .git directory and Windows metadata. To push
+into your existing Workshop4 branch, copy the source files into your existing
+checkout (after backing it up), not the .env or database file. Run git status,
+git add -A, git commit -m "Complete Workshop 4 authentication and authorization",
+then git push -u origin Workshop4. Do not force push. Do not commit .env or vendor.

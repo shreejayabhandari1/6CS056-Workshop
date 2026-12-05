@@ -28,8 +28,8 @@ return [
 'name' => 'required|string|max:255',
 'email' => 'required|email|max:255|unique:students,email',
 'phone' => 'required|string|max:20',
-'address' => 'nullable|string|max:500',
-'date_of_birth' => 'nullable|date',
+'address' => 'required|string|max:500',
+'date_of_birth' => 'required|date|before:today',
 ];
 }
 }
