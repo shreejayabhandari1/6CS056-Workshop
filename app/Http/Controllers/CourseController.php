@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers;
 
 use App\Models\Course;
@@ -11,20 +10,46 @@ class CourseController extends Controller
     private function rules(): array
     {
         return [
-            'name'        => 'required|string|max:255',
+            'name' => 'required|string|max:255',
             'description' => 'required|string',
-            'duration'    => 'required|integer|min:1|max:104',
-            'fee'         => 'required|numeric|min:0|max:999999.99',
-            'difficulty'  => 'required|in:Easy,Medium,Hard',
-            'is_active'   => 'sometimes|boolean',
+            'duration' => 'required|integer|min:1|max:104',
+            'fee' => 'required|numeric|min:0|max:999999.99',
+            'difficulty' => 'required|in:Easy,Medium,Hard',
+            'is_active' => 'sometimes|boolean',
         ];
     }
 
     public function index(Request $request)
     {
         $courses = ($request->user()->role === 'admin'
-            ? Course::query() : $request->user()->courses())->latest()->paginate(10);
+            ? Course::query()
+            : $request->user()->courses())
+            ->latest()->paginate(10);
+
         return view('courses.index', compact('courses'));
+    }
+
+    // Workshop 5: Course Search
+    public function search(Request $request)
+    {
+        $request->validate([
+            'search' => 'nullable|string|max:255',
+        ]);
+
+        $search = trim($request->input('search') ?? '');
+        $user = $request->user();
+
+        $query = $user->role === 'admin'
+            ? Course::query()
+            : $user->courses();
+
+        if ($search !== '') {
+            $query->where('name', 'like', '%' . $search . '%');
+        }
+
+        $courses = $query->latest()->get();
+
+        return response()->json($courses);
     }
 
     public function create()
@@ -35,7 +60,9 @@ class CourseController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate($this->rules());
+
         $data['is_active'] = $request->boolean('is_active');
+
         $request->user()->courses()->create($data);
 
         return redirect()->route('courses.index')
@@ -45,20 +72,25 @@ class CourseController extends Controller
     public function show(Course $course)
     {
         Gate::authorize('manage-course', $course);
+
         return view('courses.show', compact('course'));
     }
 
     public function edit(Course $course)
     {
         Gate::authorize('manage-course', $course);
+
         return view('courses.edit', compact('course'));
     }
 
     public function update(Request $request, Course $course)
     {
         Gate::authorize('manage-course', $course);
+
         $data = $request->validate($this->rules());
+
         $data['is_active'] = $request->boolean('is_active');
+
         $course->update($data);
 
         return redirect()->route('courses.index')
@@ -68,6 +100,7 @@ class CourseController extends Controller
     public function destroy(Course $course)
     {
         Gate::authorize('manage-course', $course);
+
         $course->delete();
 
         return redirect()->route('courses.index')
