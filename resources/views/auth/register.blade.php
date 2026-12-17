@@ -1,19 +1,79 @@
+
 @extends('layouts.app')
+
 @section('title', 'Register')
+
 @section('content')
-<div class="row justify-content-center"><div class="col-md-6">
-<div class="card shadow-sm"><div class="card-body p-4">
-<h1 class="h3 mb-4">Register</h1>
-@if ($errors->any())
-<div class="alert alert-danger"><ul class="mb-0">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>
-@endif
-<form action="{{ route('register') }}" method="POST">
-@csrf
-<div class="mb-3"><label class="form-label" for="name">Name</label><input class="form-control" type="text" name="name" id="name" value="{{ old('name') }}" required></div>
-<div class="mb-3"><label class="form-label" for="email">Email</label><input class="form-control" type="email" name="email" id="email" value="{{ old('email') }}" required></div>
-<div class="mb-3"><label class="form-label" for="password">Password</label><input class="form-control" type="password" name="password" id="password" required></div>
-<div class="mb-3"><label class="form-label" for="password_confirmation">Confirm password</label><input class="form-control" type="password" name="password_confirmation" id="password_confirmation" required></div>
-<button class="btn btn-primary" type="submit">Register</button>
-<a class="ms-3" href="{{ route('login') }}">Login</a>
-</form></div></div></div></div>
+
+<div class="flex justify-center py-8 sm:py-12">
+
+    <div class="w-full max-w-md bg-white
+                rounded-xl border border-gray-200
+                shadow-sm p-6 sm:p-8">
+
+        <h1 class="text-2xl font-bold mb-2">
+            Register
+        </h1>
+
+        <p class="text-sm text-gray-500 mb-6">
+            Create your Training Institute account.
+        </p>
+
+        <form action="{{ route('register') }}" method="POST">
+
+            @csrf
+
+            <x-form-input
+                name="name"
+                label="Name"
+                required
+            />
+
+            <x-form-input
+                name="email"
+                label="Email"
+                type="email"
+                required
+            />
+
+            <x-form-input
+                name="password"
+                label="Password"
+                type="password"
+                required
+            />
+
+            <x-form-input
+                name="password_confirmation"
+                label="Confirm password"
+                type="password"
+                required
+            />
+
+            <button type="submit"
+                    class="w-full bg-blue-600 hover:bg-blue-700
+                           text-white font-medium rounded-md
+                           py-2.5 cursor-pointer">
+
+                Register
+
+            </button>
+
+        </form>
+
+        <p class="text-sm text-gray-600 text-center mt-5">
+
+            Already have an account?
+
+            <a href="{{ route('login') }}"
+               class="text-blue-600 hover:underline font-medium">
+                Login
+            </a>
+
+        </p>
+
+    </div>
+
+</div>
+
 @endsection

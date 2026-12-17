@@ -1,58 +1,77 @@
+
 @csrf
 
-<div class="mb-3">
-    <label for="name" class="form-label">Course name</label>
-    <input type="text" id="name" name="name"
-           class="form-control @error('name') is-invalid @enderror"
-           value="{{ old('name', $course->name ?? '') }}">
-    @error('name') <div class="invalid-feedback">{{ $message }}</div> @enderror
+<x-form-input
+    name="name"
+    label="Course name"
+    :value="$course->name ?? ''"
+/>
+
+<x-form-textarea
+    name="description"
+    label="Description"
+    :value="$course->description ?? ''"
+/>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+    <x-form-input
+        name="duration"
+        label="Duration (weeks)"
+        type="number"
+        min="1"
+        :value="$course->duration ?? ''"
+    />
+
+    <x-form-input
+        name="fee"
+        label="Fee"
+        type="number"
+        min="0"
+        step="0.01"
+        :value="$course->fee ?? ''"
+    />
+
+    <x-form-select
+        name="difficulty"
+        label="Difficulty"
+        :options="['Easy', 'Medium', 'Hard']"
+        :value="$course->difficulty ?? ''"
+    />
+
 </div>
 
-<div class="mb-3">
-    <label for="description" class="form-label">Description</label>
-    <textarea id="description" name="description" rows="3"
-              class="form-control @error('description') is-invalid @enderror">{{ old('description', $course->description ?? '') }}</textarea>
-    @error('description') <div class="invalid-feedback">{{ $message }}</div> @enderror
+<div class="flex items-center gap-2 mb-6">
+
+    <input type="hidden" name="is_active" value="0">
+
+    <input
+        type="checkbox"
+        id="is_active"
+        name="is_active"
+        value="1"
+        class="w-4 h-4 accent-blue-600"
+        @checked(old('is_active', $course->is_active ?? true))
+    >
+
+    <label for="is_active" class="text-sm text-gray-700">
+        Currently offered (active)
+    </label>
+
 </div>
 
-<div class="row">
-    <div class="col-md-4 mb-3">
-        <label for="duration" class="form-label">Duration (weeks)</label>
-        <input type="number" id="duration" name="duration" min="1"
-               class="form-control @error('duration') is-invalid @enderror"
-               value="{{ old('duration', $course->duration ?? '') }}">
-        @error('duration') <div class="invalid-feedback">{{ $message }}</div> @enderror
-    </div>
+<div class="flex flex-wrap gap-3">
 
-    <div class="col-md-4 mb-3">
-        <label for="fee" class="form-label">Fee</label>
-        <input type="number" step="0.01" min="0" id="fee" name="fee"
-               class="form-control @error('fee') is-invalid @enderror"
-               value="{{ old('fee', $course->fee ?? '') }}">
-        @error('fee') <div class="invalid-feedback">{{ $message }}</div> @enderror
-    </div>
+    <button type="submit"
+            class="bg-blue-600 hover:bg-blue-700
+                   text-white px-5 py-2 rounded-md cursor-pointer">
+        Save
+    </button>
 
-    <div class="col-md-4 mb-3">
-        <label for="difficulty" class="form-label">Difficulty</label>
-        <select id="difficulty" name="difficulty"
-                class="form-select @error('difficulty') is-invalid @enderror">
-            <option value="">-- Select --</option>
-            @foreach (['Easy', 'Medium', 'Hard'] as $level)
-                <option value="{{ $level }}"
-                    @selected(old('difficulty', $course->difficulty ?? '') === $level)>
-                    {{ $level }}
-                </option>
-            @endforeach
-        </select>
-        @error('difficulty') <div class="invalid-feedback">{{ $message }}</div> @enderror
-    </div>
+    <a href="{{ route('courses.index') }}"
+       class="bg-gray-100 hover:bg-gray-200
+              text-gray-700 px-5 py-2 rounded-md">
+        Cancel
+    </a>
+
 </div>
-
-<div class="form-check mb-3">
-    <input class="form-check-input" type="checkbox" id="is_active" name="is_active" value="1"
-           @checked(old('is_active', $course->is_active ?? true))>
-    <label class="form-check-label" for="is_active">Currently offered (active)</label>
-</div>
-
-<button type="submit" class="btn btn-primary">Save</button>
-<a href="{{ route('courses.index') }}" class="btn btn-secondary">Cancel</a>

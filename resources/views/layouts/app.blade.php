@@ -12,27 +12,22 @@
 
     <title>@yield('title', 'Training Institute')</title>
 
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-        rel="stylesheet"
-    >
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body>
+<body class="min-h-screen flex flex-col bg-gray-50 text-gray-900">
 
-<x-navbar />
+    <x-navbar />
 
-<main class="container">
+    <main class="flex-1 w-full max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8">
 
-    @if (session('success'))
-        <div class="alert alert-success">
-            {{ session('success') }}
-        </div>
-    @endif
+        <x-alert />
 
-    @yield('content')
+        @yield('content')
 
-</main>
+    </main>
+
+    <x-footer />
 
 </body>
 </html>
